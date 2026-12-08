@@ -25,6 +25,7 @@ ssh:
 	mkdir -p ~/.ssh
 	ln -sf $(CURDIR)/ssh/config ~/.ssh/config
 	ln -sf $(CURDIR)/ssh/allowed_signers ~/.ssh/allowed_signers
+	for f in $(CURDIR)/ssh/*.pub; do ln -sf "$$f" ~/.ssh/"$$(basename "$$f")"; done
 
 iterm2:
 	rm -f ~/Library/Application\ Support/iTerm2/DynamicProfiles/tonic.json
