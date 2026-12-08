@@ -1,0 +1,20 @@
+# double_pinyin_flypy.custom.yaml
+# 雾凇拼音（小鹤双拼）+ 万象语法模型（纯本地离线，零延迟）+ macOS 文本替换词条
+# 修改后点击菜单栏鼠须管图标 →「重新部署」生效
+
+patch:
+  # 1. 万象语法模型（官方 rime-ice grammar.recipe 调优参数）
+  grammar:
+    language: wanxiang-lts-zh-hans
+    collocation_max_length: 6
+    collocation_min_length: 2
+    collocation_penalty: -14
+    non_collocation_penalty: -6
+    weak_collocation_penalty: -100
+    rear_penalty: -18
+  translator/contextual_suggestions: false
+  translator/max_homophones: 8
+
+  # 2. macOS 导入词条（多行 cxkp/prompt 置顶 + 2 字母重码词条插第 2 位不抢正常打字）
+  "engine/translators/@before 0": lua_translator@*mac_phrases_translator
+  "engine/filters/@after last": lua_filter@*mac_phrases_filter

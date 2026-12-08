@@ -1,2 +1,5 @@
 .DS_Store
 nvim/lazy-lock.json
+rime/rime-ice/
+rime/*.gram
+rime/custom_phrase_double.txt

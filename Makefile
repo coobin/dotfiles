@@ -1,4 +1,7 @@
-.PHONY: all nvim zsh agents git kitty ssh iterm2
+.PHONY: all nvim zsh agents git kitty ssh iterm2 rime
+
+SQUIRREL := /Library/Input Methods/Squirrel.app/Contents/MacOS/Squirrel
+WANXIANG_GRAM_URL := https://github.com/amzxyz/rime-wanxiang-data/releases/download/LTS/wanxiang-lts-zh-hans.gram
 
 all: nvim zsh agents git kitty ssh iterm2
 
@@ -34,3 +37,13 @@ iterm2:
 	defaults write com.googlecode.iterm2 TabStyleWithAutomaticOption -int 5
 	defaults write com.googlecode.iterm2 WindowNumber -bool false
 	defaults write com.googlecode.iterm2 "Default Bookmark Guid" -string "E234DD19-031C-40DE-AD80-6A4A1B0AA6FB"
+
+rime:
+	test -d ~/Library/Rime/.git || git clone --depth 1 https://github.com/iDvel/rime-ice.git ~/Library/Rime
+	test -f ~/Library/Rime/wanxiang-lts-zh-hans.gram || curl -L --fail -o ~/Library/Rime/wanxiang-lts-zh-hans.gram $(WANXIANG_GRAM_URL)
+	ln -sf $(CURDIR)/rime/default.custom.yaml ~/Library/Rime/default.custom.yaml
+	ln -sf $(CURDIR)/rime/double_pinyin_flypy.custom.yaml ~/Library/Rime/double_pinyin_flypy.custom.yaml
+	ln -sf $(CURDIR)/rime/squirrel.custom.yaml ~/Library/Rime/squirrel.custom.yaml
+	ln -sf $(CURDIR)/rime/melt_eng.custom.yaml ~/Library/Rime/melt_eng.custom.yaml
+	ln -sf $(CURDIR)/rime/radical_pinyin.custom.yaml ~/Library/Rime/radical_pinyin.custom.yaml
+	"$(SQUIRREL)" --reload
