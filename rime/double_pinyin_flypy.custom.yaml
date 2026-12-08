@@ -14,6 +14,7 @@ patch:
     rear_penalty: -18
   translator/contextual_suggestions: false
   translator/max_homophones: 8
+  translator/preedit_format: []   # 输入时直接显示双拼原字母，不展开为全拼
 
   # 2. 输入中按符号（保留 - = 翻页）直接上屏「英文字母 + 符号」
   "engine/processors/@before 0": lua_processor@*symbol_commit_raw
