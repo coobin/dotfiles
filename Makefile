@@ -47,6 +47,8 @@ rime:
 	ln -sf $(CURDIR)/rime/squirrel.custom.yaml ~/Library/Rime/squirrel.custom.yaml
 	ln -sf $(CURDIR)/rime/melt_eng.custom.yaml ~/Library/Rime/melt_eng.custom.yaml
 	ln -sf $(CURDIR)/rime/radical_pinyin.custom.yaml ~/Library/Rime/radical_pinyin.custom.yaml
+	mkdir -p ~/Library/Rime/lua
+	ln -sf $(CURDIR)/rime/lua/symbol_commit_raw.lua ~/Library/Rime/lua/symbol_commit_raw.lua
 	"$(SQUIRREL)" --reload
 
 zed:

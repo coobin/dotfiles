@@ -15,6 +15,9 @@ patch:
   translator/contextual_suggestions: false
   translator/max_homophones: 8
 
-  # 2. macOS 导入词条（多行 cxkp/prompt 置顶 + 2 字母重码词条插第 2 位不抢正常打字）
+  # 2. 输入中按符号（保留 - = 翻页）直接上屏「英文字母 + 符号」
+  "engine/processors/@before 0": lua_processor@*symbol_commit_raw
+
+  # 3. macOS 导入词条（多行 cxkp/prompt 置顶 + 2 字母重码词条插第 2 位不抢正常打字）
   "engine/translators/@before 0": lua_translator@*mac_phrases_translator
   "engine/filters/@after last": lua_filter@*mac_phrases_filter
