@@ -1,9 +1,9 @@
-.PHONY: all nvim zsh agents git kitty ssh iterm2 rime
+.PHONY: all nvim zsh agents git kitty ssh iterm2 rime zed brew
 
 SQUIRREL := /Library/Input Methods/Squirrel.app/Contents/MacOS/Squirrel
 WANXIANG_GRAM_URL := https://github.com/amzxyz/rime-wanxiang-data/releases/download/LTS/wanxiang-lts-zh-hans.gram
 
-all: nvim zsh agents git kitty ssh iterm2
+all: nvim zsh agents git kitty ssh iterm2 zed
 
 nvim:
 	ln -sfn $(CURDIR)/nvim ~/.config/nvim
@@ -47,3 +47,10 @@ rime:
 	ln -sf $(CURDIR)/rime/melt_eng.custom.yaml ~/Library/Rime/melt_eng.custom.yaml
 	ln -sf $(CURDIR)/rime/radical_pinyin.custom.yaml ~/Library/Rime/radical_pinyin.custom.yaml
 	"$(SQUIRREL)" --reload
+
+zed:
+	mkdir -p ~/.config/zed
+	ln -sf $(CURDIR)/zed/settings.json ~/.config/zed/settings.json
+
+brew:
+	brew bundle --file=$(CURDIR)/Brewfile

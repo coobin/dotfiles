@@ -14,6 +14,8 @@
 | `ssh/` | `config`、`allowed_signers` | `~/.ssh/` |
 | `agents/` | Claude Code 状态栏脚本 | `~/.claude/statusline-command.sh` |
 | `rime/` | 鼠须管（雾凇小鹤双拼 + 万象语法模型 + 外观） | `~/Library/Rime/*.custom.yaml` |
+| `zed/` | Zed 编辑器配置 | `~/.config/zed/settings.json` |
+| `Brewfile` | Homebrew 软件包与桌面 App 清单 | `make brew` |
 
 ## 常用命令
 
