@@ -1,40 +1,35 @@
-# squirrel.custom.yaml
-# 鼠须管外观配置：横排 + 自动跟随系统浅色/深色模式
-# 修改后点击菜单栏鼠须管图标 →「重新部署」生效
-#
-# 可选主题（改下面 color_scheme / color_scheme_dark 即可）：
-#   - 微信键盘风：        wechat_light / wechat_dark
-#   - macOS 原生风：      macos_light / macos_dark
-#   - 极简白/暗灰：       minimal_light / minimal_dark
-#   - Catppuccin 莫兰迪： catppuccin_latte / catppuccin_mocha
-#   - 鼠须管内置：        clean_white / mojave_dark / apathy / dust / native / aqua / ink / solarized_light / solarized_dark
-
 patch:
-  preset_color_schemes/dawolf_daylight:
-    author: Mr大狼
-    back_color: '0xECECEC'
-    candidate_text_color: '0x000000'
-    comment_text_color: '0x5A5A5A'
-    hilited_candidate_back_color: '0x6EC800'
-    hilited_candidate_text_color: '0xFFFFFF'
-    hilited_comment_text_color: '0x000000'
-    hilited_text_color: '0x000000'
-    name: 只给白天 / First Light
-    text_color: '0x606060'
-  style/color_scheme: dawolf_daylight
-  style/color_scheme_dark: wechat_dark
-  style/candidate_list_layout: linear     # 横排显示
-  style/translucency: true                # macOS 毛玻璃半透明
-  style/corner_radius: 8
-  style/hilited_corner_radius: 6
-  style/border_height: 0                  # 不画厚外框，保持上下贴合居中
+  style/color_scheme: mac
+  style/color_scheme_dark: mac_dark
+  style/candidate_list_layout: linear
+  # look from lonr/rime-squirrel-macos-color-scheme
+  style/candidate_format: " [label]  [candidate] [comment]  "
+  style/label_font_point: 8
+  style/font_face: ""
+  # spacing from NestDream/rime-wechat-glass
+  style/corner_radius: 5
+  style/hilited_corner_radius: 4
+  style/border_height: 2
   style/border_width: 4
-  style/base_offset: 1                    # 微调文字基线使其在选中块内垂直居中
-  style/candidate_format: "[label] [candidate][comment]"
-  style/label_font_face: "SF Pro Text"
-  style/label_font_point: 12
-  style/comment_font_point: 12
-
-  # 附加自定义主题（不设 border_color，彻底去掉粗灰外框；颜色格式 0xAABBGGRR，BGR 顺序）
-  style/alpha: 1
-
+  style/line_spacing: 3
+  style/spacing: 4
+  preset_color_schemes/mac:
+    name: macOS Light
+    back_color: 0xf1f2f2
+    label_color: 0x808080
+    candidate_text_color: 0x494949
+    comment_text_color: 0x494949
+    hilited_candidate_back_color: 0xff7a00
+    hilited_candidate_label_color: 0xffffff
+    hilited_candidate_text_color: 0xffffff
+    hilited_comment_text_color: 0xffffff
+  preset_color_schemes/mac_dark:
+    name: macOS Dark
+    back_color: 0x393939
+    label_color: 0x7b7b7b
+    candidate_text_color: 0xebebeb
+    comment_text_color: 0xebebeb
+    hilited_candidate_back_color: 0xff840a
+    hilited_candidate_label_color: 0xffffff
+    hilited_candidate_text_color: 0xffffff
+    hilited_comment_text_color: 0xffffff
